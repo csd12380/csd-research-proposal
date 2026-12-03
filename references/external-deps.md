@@ -20,9 +20,9 @@
 | 多角色串行评审 | `panel-review` | `skills/vendor/panel-review` | 角色提示词＋配置；单组串行，无并行环境与脚本 | 预评审工序内置多角色专家提示词 |
 | 技术路线图 | `roadmap-svg` | `skills/vendor/roadmap-svg` | 直接产出单个 `.svg` 文件：内联 style 块、本地字体栈、无外部依赖，可插 Word/WPS/Illustrator；不含校验/导出脚本，不导出 PNG/PDF | 文字版路线流程图 |
 
-> 各外挂的版本、授权状态与改造范围见 `skills/vendor/SOURCES.md`；许可原文在其目录内。
+> 各外挂的装箱范围与剔除清单见 `skills/vendor/MANIFEST.md`；许可文件在其目录内。
 
-**渠道适用条件**：`proposal-spec`、`policy-quickref`、`text-audit`、`panel-review`、`writing-guide` 的规则与诊断口径面向国自然体系，**仅国自然渠道优先加载**；协同育人、国培/省培、产学研、社科、重点研发、平台人才等渠道直接走各子技能内置兜底，不套用其国自然专属口径。`idea-divergence`、`roadmap-svg` 各渠道通用。
+**渠道适用条件**：`proposal-spec`、`policy-quickref`、`text-audit`、`panel-review`、`writing-guide` 的规则与诊断口径面向国自然体系，**仅"国自然"族优先加载**；其余渠道族（社科、重点研发、协同育人、国培省培、产学研、平台建设、人才计划、省部级、校级横向、通用兜底）直接走各子技能内置兜底，不套用其国自然专属口径。`idea-divergence`、`roadmap-svg` 各渠道通用。
 
 ## 3. 未纳入本包的上游技能
 
@@ -64,7 +64,6 @@
 
 ## 6. 许可与署名
 
-- 每个外挂目录内保留许可文件：`LICENSE`（MIT 原文，随目录复制）或 `LICENSE-NOTICE.md`（未声明许可时的状态说明）。**这两类文件不得删除**——再分发时它们是履行署名义务的唯一依据。
-- 各外挂的版本、授权核对结论与改造范围（含哪些是改造版）统一记录在 `skills/vendor/SOURCES.md`，该文件随包保留、不对外展示；`MANIFEST.md` 只记体积、运行时条件与许可列。
-- 技能 slug 一律采用本包命名，不沿用任何上游原名；新旧对照见 `SOURCES.md` 第 4 节。调用方（`skills/builtin/` 各章节与工序、`references/` 各文档）只认新名，改名后不存在旧名回退。
-- 分发前按 `SOURCES.md` 第 3 节清单过一遍：两个未声明许可的外挂（`policy-quickref`、`writing-guide`）必须先移除或取得书面许可。
+- 每个外挂目录内保留许可文件（如附有 `LICENSE`）。**许可文件不得删除**——再分发时它们是履行署名义务的依据。
+- `MANIFEST.md` 记录各外挂的体积、运行时条件与装箱范围。
+- 技能 slug 一律采用本包命名，不沿用任何上游原名；调用方（`skills/builtin/` 各章节与工序、`references/` 各文档）只认新名，不存在旧名回退。

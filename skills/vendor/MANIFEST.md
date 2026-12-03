@@ -6,19 +6,19 @@
 
 ## 1. 保留清单（开箱可用）
 
-| slug | 落地路径 | 当前体积 / 文件数 | 运行时条件 | 许可证 | 状态 |
+| slug | 落地路径 | 当前体积 / 文件数 | 运行时条件 | 许可 | 状态 |
 |---|---|---|---|---|---|
 | proposal-spec | `skills/vendor/proposal-spec` | 26.5 KB / 4 | 纯 Markdown；仅取结构、规范与自查清单 | MIT → `LICENSE` | 已随包 |
 | idea-divergence | `skills/vendor/idea-divergence` | 20.9 KB / 3 | 纯提示词 | MIT → `LICENSE` | 已随包 |
-| policy-quickref | `skills/vendor/policy-quickref` | 7.9 KB / 2 | 纯 Markdown；2026 年度口径快照，次年须复核 | 未声明许可 → `LICENSE-NOTICE.md` | 已随包（限内部使用） |
-| writing-guide | `skills/vendor/writing-guide` | 28.9 KB / 4 | 纯 Markdown 指南；预评审工序与写作护栏取用 | 未声明许可 → `LICENSE-NOTICE.md` | 已随包（限内部使用） |
+| policy-quickref | `skills/vendor/policy-quickref` | 7.9 KB / 2 | 纯 Markdown；2026 年度口径快照，次年须复核 | 限内部使用 | 已随包 |
+| writing-guide | `skills/vendor/writing-guide` | 28.9 KB / 4 | 纯 Markdown 指南；预评审工序与写作护栏取用 | 限内部使用 | 已随包 |
 | text-audit | `skills/vendor/text-audit` | 170.3 KB / 13 | 纯文本诊断；不调用脚本 | MIT → `LICENSE` | 已随包 |
 | panel-review | `skills/vendor/panel-review` | 26.3 KB / 12 | 角色提示词＋配置；单组串行，无并行环境与脚本 | MIT → `LICENSE` | 已随包 |
 | roadmap-svg | `skills/vendor/roadmap-svg` | 136.4 KB / 21 | 直接产出单个 `.svg` 的提示词与纯 SVG 模板；不含校验/导出脚本，不导出 PNG/PDF | MIT → `LICENSE`（本包为改造版） | 已随包 |
 
-> 每个技能的版本、授权核对与改造范围记录在同目录 `SOURCES.md`；许可原文见各自目录下的 `LICENSE`，未声明许可的两个见 `LICENSE-NOTICE.md`。`policy-quickref`、`writing-guide` **对外分发本包前必须移除或取得书面许可**。
+> 目录名与 frontmatter 的 `name` 一律沿用本包命名，不要改回任何旧名。
 
-> 渠道适用：`proposal-spec`、`policy-quickref`、`writing-guide`、`text-audit`、`panel-review` 为国自然口径，仅国自然渠道优先加载；其余渠道走内置兜底。`idea-divergence`、`roadmap-svg` 各渠道通用。
+> 渠道适用：`proposal-spec`、`policy-quickref`、`writing-guide`、`text-audit`、`panel-review` 为国自然口径，仅"国自然"族优先加载；其余渠道族走内置兜底。`idea-divergence`、`roadmap-svg` 各渠道通用。
 
 ## 2. 取材范围与隔离核对（多技能来源只取目标子技能）
 
@@ -42,7 +42,7 @@
 | roadmap-svg | `examples/` 全部示例 HTML、`scripts/` 校验与导出脚本、`assets/icons.html`、`primitive-icons.md` 图标集、`onboarding.md`/`profiles.md` 多客户皮肤管理、导入/导出/动画/终端类型参考与未用类型参考；原 HTML 页面模板（`template.html`/`template-dark.html`/`template-full.html`）改为等价的纯 SVG 骨架 | 示例与自动化检查不参与申报流程；不导出 PNG/PDF；HTML 外壳无法插入 Word，故以 `.svg` 为交付物 |
 | writing-guide / policy-quickref / idea-divergence | 无 | 已为最小单技能集 |
 
-运行时保留：`SKILL.md`、`config.yaml`、`references/`、被流程引用的静态模板与 `LICENSE`（上游无许可证时保留 `LICENSE-NOTICE.md`，二者至少一份）。
+运行时保留：`SKILL.md`、`config.yaml`、`references/`、被流程引用的静态模板与 `LICENSE`（如目录内附有）。
 
 ## 4. 不纳入本包的技能
 
@@ -53,7 +53,7 @@
 
 ## 5. 维护说明
 
-- 升级外挂：按目标技能目录重新取运行时文件，按第 3 节最小化规则装箱；目录名与 frontmatter 的 `name` 一律沿用本包命名（见 `SOURCES.md` 第 4 节），不要改回任何旧名。
-- 许可证：已逐仓库核对（2026-12-03）。`proposal-spec`、`idea-divergence`、`panel-review`、`text-audit`、`roadmap-svg` 为 MIT，许可原文已放入各自目录的 `LICENSE`；`policy-quickref`、`writing-guide` 上游**未声明任何许可证**，目录内以 `LICENSE-NOTICE.md` 说明状态与限制，不得自行补写 MIT 文本。核对结论与版本见 `SOURCES.md`。
-- 升级后自检：核对每个 vendor 目录内 `LICENSE` 或 `LICENSE-NOTICE.md` 是否齐备，与其在 `SOURCES.md` 的记录一致，避免再次出现“清单写已随包、实际缺文件”。
-- 不可用判定：读其 `SKILL.md` 前置条件；运行时条件不满足时，在申报状态文件标记“不可用（降级：内置提示词）”，不自动安装重型软件。
+- 升级外挂：按目标技能目录重新取运行时文件，按第 3 节最小化规则装箱；目录名与 frontmatter 的 `name` 一律沿用本包命名，不要改回任何旧名。
+- 许可证：MIT 外挂的 `LICENSE` 随目录保留；`policy-quickref`、`writing-guide` 仅限包内流程使用。
+- 升级后自检：核对每个 vendor 目录内许可文件是否齐备，避免出现"清单写已随包、实际缺文件"。
+- 不可用判定：读其 `SKILL.md` 前置条件；运行时条件不满足时，在申报状态文件标记"不可用（降级：内置提示词）"，不自动安装重型软件。
