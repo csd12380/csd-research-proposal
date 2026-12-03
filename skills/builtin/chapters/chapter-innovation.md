@@ -21,7 +21,7 @@
 
 ## 产出
 - 输出骨架与字数：`references/output-skeletons.md` 第 6 节；语体、禁用表述、待补分级按 `references/writing-guards.md`。
-- 本章为内部写作单元，**不是正文一级标题**；汇编时并入「（二）研究内容」的“特色与创新”处（映射见 `references/structure-map.md`）。
+- 本章为内部写作单元，**不是正文一级标题**；成稿时并入「（二）研究内容」的“特色与创新”处（映射见 `references/structure-map.md`）。
 - `drafts/正文/创新点.md`：创新点条目 → 与已有工作的差异 → 支撑依据
 
 ## 写作要点

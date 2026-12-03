@@ -21,7 +21,7 @@
 
 ## 产出
 - 输出骨架与字数：`references/output-skeletons.md` 第 2 节；语体、禁用表述、待补分级按 `references/writing-guards.md`。
-- 本章为内部写作单元，**不是正文一级标题**；汇编时并入「（一）立项依据」（映射见 `references/structure-map.md`）。
+- 本章为内部写作单元，**不是正文一级标题**；成稿时并入「（一）立项依据」（映射见 `references/structure-map.md`）。
 - `drafts/正文/立项依据.md`：背景 → 意义 → 现状 → 缺口与关键问题（围绕已定命题）
 - 待补项回写状态文件
 
