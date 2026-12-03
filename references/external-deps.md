@@ -20,7 +20,7 @@
 | 多角色串行评审 | `nsfc-reviewers` | https://github.com/huangwb8/ChineseResearchLaTeX （`skills/nsfc-reviewers`） | 角色提示词＋配置；单组串行，无并行环境与脚本 | 预评审工序内置多角色专家提示词 |
 | 技术路线图 | `diagram-design` | 由全局同名技能最小化复制入 vendor（SKILL.md＋references＋纯 SVG 模板） | 直接产出单个 `.svg` 文件：内联 `<style>`、本地字体栈、无外部依赖，可插 Word/WPS/Illustrator；不含校验/导出脚本，不导出 PNG/PDF | 文字版路线流程图 |
 
-**渠道适用条件**：`nsfc-proposal`、`nsfc-policy`、`nsfc-benzi-audit`、`nsfc-reviewers`、`nsfc-write` 的规则与诊断口径面向国自然体系，**仅国自然渠道优先加载**；协同育人、国培/省培、产学研、社科、重点研发、平台人才等渠道直接走各子技能内置兜底，不套用其国自然专属口径。`scientific-brainstorming`、`diagram-design` 各渠道通用。
+**渠道适用条件**：`nsfc-proposal`、`nsfc-policy`、`nsfc-benzi-audit`、`nsfc-reviewers`、`nsfc-write` 的规则与诊断口径面向国自然体系，**仅国自然渠道优先加载**；社科、重点研发、协同育人、国培省培、产学研基金、平台建设、人才计划、省部级项目、校级横向委托及通用其他，直接走各子技能内置兜底，不套用其国自然专属口径。`scientific-brainstorming`、`diagram-design` 各渠道通用。
 
 ## 3. 未纳入本包的上游技能
 
