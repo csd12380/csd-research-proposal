@@ -1,0 +1,62 @@
+<!--
+  diagram-design · 浅色骨架 · doc-inline（960×600，8:5）
+  交付物就是这个文件本身：单个 .svg，可直接插入 Word 2016+/WPS/Illustrator。
+  三条硬约束：
+  1) 不引用任何外部资源（无 @import、无外链字体、无外链图片），字形只靠本地字体栈回退。
+  2) width/height 用 mm，与版面宽度对齐（160mm ≈ A4 正文宽度）；viewBox 保持 960×600，坐标仍按 4px 网格算。
+  3) 复制本文件后，把 diagram-slug 换成该图的唯一标识，勿留占位符。
+  若目标 Word 版本对 <style> 类选择器渲染异常，把 class 改成元素上的呈现属性（fill/font-size/font-family）即可，图形不变。
+-->
+<svg xmlns="http://www.w3.org/2000/svg" width="160mm" height="100mm" viewBox="0 0 960 600"
+     role="img" aria-labelledby="diagram-slug-title diagram-slug-desc">
+  <title id="diagram-slug-title">[图题]</title>
+  <desc id="diagram-slug-desc">[一句话说明这张图画了什么]</desc>
+
+  <style>
+    /* 字号按 doc-inline 落纸磅值定：1 单位 = 160mm/960 = 0.4724pt。
+       node-name 16→7.6pt、sublabel 15→7.1pt、arrow-label 14→6.6pt、title 28→13.2pt。 */
+    .title       { font-family: 'Source Han Serif SC','Noto Serif SC','Songti SC','SimSun',Georgia,serif; font-size: 28px; font-weight: 400; fill: #2d3142; }
+    .eyebrow     { font-family: 'JetBrains Mono','Cascadia Mono',Consolas,'Courier New',monospace; font-size: 13px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; fill: #4f5d75; }
+    .node-name   { font-family: 'Source Han Sans SC','Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif; font-size: 16px; font-weight: 600; fill: #2d3142; }
+    .sublabel    { font-family: 'JetBrains Mono','Cascadia Mono',Consolas,'Courier New',monospace; font-size: 15px; fill: #5a6580; }
+    .arrow-label { font-family: 'JetBrains Mono','Cascadia Mono',Consolas,'Courier New',monospace; font-size: 14px; fill: #4f5d75; }
+
+    .node        { fill: #f5f5f5; stroke: #bfc0c0; stroke-width: 1; }
+    .node-accent { fill: #f7e3da; stroke: #bf4520; stroke-width: 1.5; }
+    .flow        { fill: none; stroke: #4f5d75; stroke-width: 1.5; marker-end: url(#arrow); }
+    .flow-accent { fill: none; stroke: #bf4520; stroke-width: 1.5; marker-end: url(#arrow-accent); }
+    .flow-link   { fill: none; stroke: #2e5aa8; stroke-width: 1.5; stroke-dasharray: 6 4; marker-end: url(#arrow-link); }
+  </style>
+
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f5d75"/></marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#bf4520"/></marker>
+    <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2e5aa8"/></marker>
+
+    <!-- 可选：点阵底纹。需要时启用 pattern 与下方第二个 rect。 -->
+    <!--
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="1" cy="1" r="0.9" fill="#2d3142" fill-opacity="0.10"/>
+    </pattern>
+    -->
+  </defs>
+
+  <rect width="960" height="600" fill="#f5f5f5"/>
+  <!-- <rect width="960" height="600" fill="url(#dots)" opacity="0.55"/> -->
+
+  <!-- 标题条（默认带）。不要标题时删掉本段，绘图区上边距从 104 收回 40。
+       标题与正文图注二选一，避免同一句话印两遍：正文已有「图 1 ……」时，删此处标题。 -->
+  <text class="title" x="40" y="74">[图题：技术路线图]</text>
+  <line x1="40" y1="96" x2="920" y2="96" stroke="#bfc0c0" stroke-width="1"/>
+
+  <!-- 绘图区：左右下三边 40px，顶部自 y=104 起（标题条占 40–96）；内容不得贴边。
+       可用范围 x 40–920 / y 104–560。
+       先画箭头后画节点，节点压住线头。
+       节点示例（复制后改坐标与文字，用完删掉注释标记）：
+  <g>
+    <rect class="node" x="80" y="240" width="180" height="56" rx="4"/>
+    <text class="node-name" x="170" y="264" text-anchor="middle">节点名</text>
+    <text class="sublabel" x="170" y="282" text-anchor="middle">子标签</text>
+  </g>
+  -->
+</svg>
