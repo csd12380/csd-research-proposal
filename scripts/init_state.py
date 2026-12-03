@@ -11,10 +11,12 @@ Only the task folder name carries a unix timestamp; no timestamps are written in
 Illegal filename characters are replaced with "、", e.g. 国培/省培 -> 国培、省培.
 
 Default behaviour: if a folder for the same task+short already exists, reuse it (existing files
-are skipped). If none matches the short but the task has exactly one candidate folder, reuse that
-one too (renaming the short does not create a new task). If several candidates exist and none
-matches the short, the script stops and lists them instead of guessing. Pass --new to force a new
-folder. --resolve lists candidates with the project name recorded in each 申报状态.md.
+are skipped). Only folders that actually contain 申报状态.md count as reusable task folders;
+a same-named folder without 申报状态.md is never written into. If none matches the short but
+the task has exactly one candidate folder, reuse that one too (renaming the short does not
+create a new task). If several candidates exist and none matches the short, the script stops
+and lists them instead of guessing. Pass --new to force a new folder. --resolve lists
+candidates with the project name recorded in each 申报状态.md.
 
 Creates the project directory plus drafts/正文/, drafts/表单/, drafts/素材/, final/, 图件/, 附件/ subdirectories,
 and copies the two templates under the filenames the skill reads at runtime:
@@ -22,7 +24,8 @@ constraint-card.md -> 约束卡.md, declaration-state.md -> 申报状态.md.
 Existing files are skipped unless --force is passed.
 
 --force OVERWRITES 约束卡.md and 申报状态.md in place, discarding anything the user has already
-filled in. Use it only to reset a template deliberately, and back up (or ask) first.
+filled in. Before overwriting it writes a one-time backup copy (<name>.bak next to the file),
+but use it only to reset a template deliberately, and ask the user first.
 --stamp pins the unix second used in the folder name; default is the current time. It only affects
 the folder name, never file contents, and never changes an existing folder.
 """
@@ -61,6 +64,12 @@ def resolve_candidates(root: Path, task: str):
     return sorted(p for p in root.glob(prefix + "*") if p.is_dir())
 
 
+def is_task_folder(p: Path) -> bool:
+    """A reusable task folder must contain 申报状态.md (skill rule: never write into
+    a directory that has no state file)."""
+    return (p / "申报状态.md").exists()
+
+
 def project_name(candidate: Path) -> str:
     """Read the 项目名称 line from 申报状态.md, if present."""
     state = candidate / "申报状态.md"
@@ -81,18 +90,25 @@ def resolve_target(args) -> Path:
     short = safe(args.short or "待定")
     prefix = f"{task_prefix(args.task)}{short}_"
     if not args.new:
-        # 1) 同 task + 同简称：直接复用
-        exact = sorted(p for p in root.glob(prefix + "*") if p.is_dir())
-        if exact:
+        # 1) 同 task + 同简称且含申报状态.md：直接复用
+        exact = [p for p in sorted(root.glob(prefix + "*")) if p.is_dir() and is_task_folder(p)]
+        if len(exact) == 1:
             print(f"reuse: {exact[0]}")
             return exact[0]
-        # 2) 同 task 只有唯一候选：简称从“待定”改为正式名不算新任务，复用
-        same_task = resolve_candidates(root, args.task)
+        if len(exact) > 1:
+            listing = "\n".join(f"  {p}\t项目名称：{project_name(p)}" for p in exact)
+            raise SystemExit(
+                "同一渠道+简称下存在多个有效任务目录，无法唯一确定，未创建也未写入：\n"
+                f"{listing}\n"
+                "请用 --short 指定，或直接把目标目录作为参数传入。"
+            )
+        # 2) 同 task 只有唯一含状态文件的候选：简称从“待定”改为正式名不算新任务，复用
+        same_task = [p for p in resolve_candidates(root, args.task) if is_task_folder(p)]
         if len(same_task) == 1:
             print(f"reuse (only candidate for this task): {same_task[0]}")
             print(f"  project name: {project_name(same_task[0])}")
             return same_task[0]
-        # 3) 多个候选且简称对不上：不猜，列出来让用户选
+        # 3) 多个候选且简称对不上（或仅有无状态文件的同名目录）：不猜，列出来让用户选
         if len(same_task) > 1:
             listing = "\n".join(f"  {p}\t项目名称：{project_name(p)}" for p in same_task)
             raise SystemExit(
@@ -142,6 +158,10 @@ def main() -> int:
         if dst.exists() and not args.force:
             print(f"skip (exists): {dst.name}")
             continue
+        if dst.exists() and args.force:
+            backup = dst.with_name(dst.name + ".bak")
+            shutil.copy2(dst, backup)
+            print(f"backup: {backup.name}")
         shutil.copy2(src, dst)
         print(f"created: {dst}")
 

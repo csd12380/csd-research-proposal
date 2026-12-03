@@ -20,7 +20,7 @@
 
 ## 产出
 - 输出骨架与字数：`references/output-skeletons.md` 第 9 节；语体、禁用表述、待补分级按 `references/writing-guards.md`。
-- 本章为内部写作单元，**不是正文一级标题**；成稿时并入「（二）研究内容」结尾（映射见 `references/structure-map.md`）。
+- 本章为内部写作单元，**不是正文一级标题**；汇编时并入「（二）研究内容」结尾（映射见 `references/structure-map.md`）。
 - `drafts/正文/预期成果.md`：成果条目 → 形式与数量口径 → 对应研究内容 → 验收方式
 
 ## 写作要点
