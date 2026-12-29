@@ -1,6 +1,6 @@
 # vendor 外挂清单（第三方技能随包记录）
 
-> 本目录存放 `csd-research-proposal` 引用的第三方外挂；`skills/builtin/` 为自建子技能，不在此列。本包引用的技能只从本目录查找，不依赖本机全局 `.user_skills`、`.skills`。命中后读其 `SKILL.md` 执行；缺失或条件不满足时走内置提示词兜底。
+> 本目录存放 `csd-research-proposal` 引用的第三方外挂；`skills/builtin/` 为自建子技能，不在此列。核心流程引用的技能只从本目录查找，不依赖本机全局 `.user_skills`、`.skills`。命中后读其 `SKILL.md` 执行；缺失或条件不满足时走内置提示词兜底。唯一例外：`skills/builtin/processes/process-literature-lookup.md` 在需要检索文献时按环境探测本机已安装检索技能，只借检索能力、不引入外部口径，且无可用技能时自动降级。
 
 - 装箱原则：只取目标子技能的运行时必需文件；不安装 LaTeX、python3 runner、Draw.io、bun/sharp、联网检索等重型运行时；不导出 PNG/PDF。
 
@@ -48,7 +48,7 @@
 
 - 深度调研、论文评审类外挂：依赖 shared 契约目录与 python 校验脚本，无法独立装箱；由内置调研与评审角色提示词替代。
 - 手绘风格制图外挂：依赖 bun/node 与 sharp 图像工具链；制图统一用 `roadmap-svg`。
-- 制图、质检、命题、文献检索类外挂：分别绑定 LaTeX、Draw.io 生态或联网检索运行时，不纳入。
+- 制图、质检、命题、文献检索类外挂：分别绑定 LaTeX、Draw.io 生态或联网检索运行时，不纳入。文献检索需求改由 `skills/builtin/processes/process-literature-lookup.md` 以「直接检索＋本机已安装检索技能自适应探测」承接，不随包捆绑检索外挂，也不自动安装运行时。
 - 英文基金体系外挂与 ML 论文流水线外挂：体系与场景不对口中文申报，不纳入。
 
 ## 5. 维护说明
